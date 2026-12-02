@@ -7,6 +7,7 @@ The repo is named `tap`, not `homebrew-tap`, so brew needs its URL the first tim
 
 ```sh
 brew tap gascoigne-ai/tap https://github.com/gascoigne-ai/tap
+brew trust --formula gascoigne-ai/tap/gascoigne   # brew asks you to trust a third-party tap's formula
 brew install gascoigne
 brew upgrade gascoigne
 ```
