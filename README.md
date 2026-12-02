@@ -1,16 +1,12 @@
-# homebrew-tap
+# tap
 
 Homebrew tap for [gascoigne](https://github.com/gascoigne-ai/gascoigne-cli), the token optimizer for
 coding agents. The formula installs the prebuilt release binary (macOS and Linux, Intel and ARM).
 
-```sh
-brew install gascoigne-ai/tap/gascoigne
-```
-
-Or tap once, then use the short name:
+The repo is named `tap`, not `homebrew-tap`, so brew needs its URL the first time:
 
 ```sh
-brew tap gascoigne-ai/tap
+brew tap gascoigne-ai/tap https://github.com/gascoigne-ai/tap
 brew install gascoigne
 brew upgrade gascoigne
 ```
