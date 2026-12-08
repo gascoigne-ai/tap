@@ -54,12 +54,15 @@ class GascoigneWorkshopBeta < Formula
   on_macos do
     depends_on arch: :arm64
 
-    url "$base/gascoigne-workshop-$v-darwin-arm64.tar.gz"
-    sha256 "$mac"
+    # brew's style allows url and sha256 in an on_arm block, not directly in on_macos.
+    on_arm do
+      url "$base/gascoigne-workshop-$v-darwin-arm64.tar.gz"
+      sha256 "$mac"
 
-    resource "wgpu-native" do
-      url "$library_base/wgpu-macos-aarch64-release.zip"
-      sha256 "$library_mac"
+      resource "wgpu-native" do
+        url "$library_base/wgpu-macos-aarch64-release.zip"
+        sha256 "$library_mac"
+      end
     end
   end
 
