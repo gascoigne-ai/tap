@@ -48,7 +48,6 @@ cat >"$out" <<EOF
 class GascoigneWorkshopBeta < Formula
   desc "Desktop client for REST, WebSocket, SSE, MCP and gRPC calls (beta)"
   homepage "https://github.com/$repo"
-  version "$v"
   license "Apache-2.0"
 
   on_macos do
