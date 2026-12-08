@@ -20,3 +20,16 @@ release's `checksums.txt` and rewrites the URLs and sha256 values.
 
 To update by hand: run the **Update formula** workflow with the version, or
 `scripts/update-formula.sh 0.12.0 && git commit -am "chore: gascoigne 0.12.0"`.
+
+## gascoigne-workshop-beta
+
+The beta of [Gascoigne Workshop](https://github.com/gascoigne-ai/gascoigne-workshop), a desktop API
+client (Linux Intel and ARM, macOS ARM).
+
+```sh
+brew trust --formula gascoigne-ai/tap/gascoigne-workshop-beta
+brew install gascoigne-workshop-beta
+```
+
+The workshop's release workflow writes `Formula/gascoigne-workshop-beta.rb` with
+`scripts/update-workshop-beta.sh <version>` after it publishes a pre-release.
