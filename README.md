@@ -24,12 +24,23 @@ To update by hand: run the **Update formula** workflow with the version, or
 ## gascoigne-workshop-beta
 
 The beta of [Gascoigne Workshop](https://github.com/gascoigne-ai/gascoigne-workshop), a desktop API
-client (Linux Intel and ARM, macOS ARM).
+client.
+
+**macOS (Apple Silicon)** installs as a cask, so the app shows up in `/Applications`, Spotlight and
+Launchpad. The bundle is ad-hoc signed, not notarized; brew does not quarantine it, so it opens
+without a Gatekeeper prompt. The `gascoigne-workshop` command is linked into your `PATH` too.
+
+```sh
+brew install --cask gascoigne-ai/tap/gascoigne-workshop-beta
+```
+
+**Linux (Intel and ARM)** installs as a formula:
 
 ```sh
 brew trust --formula gascoigne-ai/tap/gascoigne-workshop-beta
 brew install gascoigne-workshop-beta
 ```
 
-The workshop's release workflow writes `Formula/gascoigne-workshop-beta.rb` with
+The workshop's release workflow writes `Casks/gascoigne-workshop-beta.rb` with
+`scripts/update-workshop-beta-cask.sh <version>` and `Formula/gascoigne-workshop-beta.rb` with
 `scripts/update-workshop-beta.sh <version>` after it publishes a pre-release.
