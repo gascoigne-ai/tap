@@ -42,16 +42,15 @@ cask "gascoigne-workshop-beta" do
   homepage "https://github.com/$repo"
 
   depends_on arch: :arm64
-  depends_on macos: ">= :big_sur"
+  depends_on :macos
 
   app "Gascoigne Workshop.app"
   binary "#{appdir}/Gascoigne Workshop.app/Contents/MacOS/gascoigne-workshop"
 
   # The app is signed ad hoc (no Apple developer account), so Gatekeeper would refuse
   # the quarantined download. Installing from this tap is the user's decision to trust it.
-  postflight do
-    system_command "/usr/bin/xattr",
-                   args: ["-dr", "com.apple.quarantine", "#{appdir}/Gascoigne Workshop.app"]
+  postflight_steps do
+    run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{appdir}}/Gascoigne Workshop.app"]
   end
 
   zap trash: "~/Library/Application Support/gascoigne-workshop"
