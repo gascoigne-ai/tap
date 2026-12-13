@@ -3,20 +3,8 @@ class GascoigneWorkshopBeta < Formula
   homepage "https://github.com/gascoigne-ai/gascoigne-workshop"
   license "Apache-2.0"
 
-  on_macos do
-    depends_on arch: :arm64
-
-    # brew's style allows url and sha256 in an on_arm block, not directly in on_macos.
-    on_arm do
-      url "https://github.com/gascoigne-ai/gascoigne-workshop/releases/download/v0.1.0-beta.2/gascoigne-workshop-0.1.0-beta.2-darwin-arm64.tar.gz"
-      sha256 "f4ca82844f422fcc29297374f781b50c3ba690ed368af01b969524bf414ffcb8"
-
-      resource "wgpu-native" do
-        url "https://github.com/gfx-rs/wgpu-native/releases/download/v29.0.1.1/wgpu-macos-aarch64-release.zip"
-        sha256 "a5797a37b1adf720bcd5dcffb291edbbd5b7b14be0a3874c28e6393a655a7a3e"
-      end
-    end
-  end
+  # macOS ships as a cask (Casks/gascoigne-workshop-beta.rb); this formula is Linux only.
+  depends_on :linux
 
   on_linux do
     on_arm do
@@ -40,12 +28,8 @@ class GascoigneWorkshopBeta < Formula
   end
 
   def install
-    if OS.mac?
-      libexec.install "gascoigne-workshop"
-    else
-      libexec.install "usr/bin/gascoigne-workshop"
-      share.install "usr/share/applications", "usr/share/icons"
-    end
+    libexec.install "usr/bin/gascoigne-workshop"
+    share.install "usr/share/applications", "usr/share/icons"
 
     library = shared_library("libwgpu_native")
     resource("wgpu-native").stage { (libexec/"lib").install "lib/#{library}" }
@@ -56,11 +40,9 @@ class GascoigneWorkshopBeta < Formula
   end
 
   def caveats
-    on_linux do
-      <<~TEXT
-        The window needs X11 (XWayland under Wayland) and a Vulkan driver from your system.
-      TEXT
-    end
+    <<~TEXT
+      The window needs X11 (XWayland under Wayland) and a Vulkan driver from your system.
+    TEXT
   end
 
   test do
