@@ -27,8 +27,9 @@ The beta of [Gascoigne Workshop](https://github.com/gascoigne-ai/gascoigne-works
 client.
 
 **macOS (Apple Silicon)** installs as a cask, so the app shows up in `/Applications`, Spotlight and
-Launchpad. The bundle is ad-hoc signed, not notarized; brew does not quarantine it, so it opens
-without a Gatekeeper prompt. The `gascoigne-workshop` command is linked into your `PATH` too.
+Launchpad. The bundle is ad-hoc signed, not notarized, so the cask clears the download's
+quarantine flag after installing (otherwise Gatekeeper refuses to open it); installing from this tap
+is your decision to trust it. The `gascoigne-workshop` command is linked into your `PATH` too.
 
 ```sh
 brew install --cask gascoigne-ai/tap/gascoigne-workshop-beta
